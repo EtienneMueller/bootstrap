@@ -23,6 +23,28 @@ curl -fsSL https://raw.githubusercontent.com/EtienneMueller/bootstrap/main/Brewf
 brew bundle --file=/tmp/Brewfile.bootstrap
 rm -f /tmp/Brewfile.bootstrap
 
+echo "==> GitHub Authentication..."
+gh auth login -p ssh -w
+
+echo "==> Cloning dotfiles repository.."
+DOTFILES_DIR="$HOME/.dotfiles"
+if [ ! -d "$DOTFILES_DIR" ]; then
+  gh repo clone EtienneMueller/dotfiles "$DOTFILES_DIR"
+fi
+
+echo "==> Download pCloud Drive via Firefox..."
 open -a "Firefox" "https://www.pcloud.com/how-to-install-pcloud-drive-mac-os.html?download=mac"
+until ls ~/Downloads/pCloud*.dmg >/dev/null 2>&1 && ! ls ~/Downloads/*.crdownload >/dev/null 2>&1 && ! ls ~/Downloads/*.part >/dev/null 2>&1; do
+  sleep 2
+done
+
+DMG_PATH=$(ls -t ~/Downloads/pCloud*.dmg | head -n 1)
+
+echo "==> Installing pCloud Drive from $DMG_PATH..."
+hdiutil attach "$DMG_PATH" -nobrowse -quiet
+cp -R "/Volumes/pCloud Drive/pCloud Drive.app" /Applications/
+hdiutil detach "/Volumes/pCloud Drive" -quiet
+
+rm -f "$DMG_PATH"
 
 echo "==> Bootstrap complete!"
