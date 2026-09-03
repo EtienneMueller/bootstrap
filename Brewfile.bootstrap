@@ -1,0 +1,11 @@
+# Taps
+tap "protonpass/tap"
+
+# CLI Tools
+brew "git"
+brew "gh"
+brew "stow"
+brew "pass-cli"
+
+# Casks / Browsers
+cask "firefox"
