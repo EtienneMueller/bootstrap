@@ -9,3 +9,4 @@ brew "protonpass/tap/pass-cli", trusted: true
 
 # Casks / Browsers
 cask "firefox"
+cask "obsidian"
