@@ -5,7 +5,7 @@ tap "protonpass/tap"
 brew "git"
 brew "gh"
 brew "stow"
-brew "pass-cli"
+brew "protonpass/tap/pass-cli", trusted: true
 
 # Casks / Browsers
 cask "firefox"
