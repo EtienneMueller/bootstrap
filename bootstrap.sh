@@ -34,7 +34,7 @@ fi
 
 echo "==> Download pCloud Drive via Firefox..."
 open -a "Firefox" "https://www.pcloud.com/how-to-install-pcloud-drive-mac-os.html?download=mac"
-until ls ~/Downloads/pCloud*.dmg >/dev/null 2>&1 && ! ls ~/Downloads/*.crdownload >/dev/null 2>&1 && ! ls ~/Downloads/*.part >/dev/null 2>&1; do
+until ls ~/Downloads/pCloud* >/dev/null 2>&1 && ! ls ~/Downloads/*.crdownload >/dev/null 2>&1 && ! ls ~/Downloads/*.part >/dev/null 2>&1; do
   sleep 2
 done
 
