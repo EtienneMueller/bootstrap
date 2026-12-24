@@ -9,10 +9,15 @@ This repo is for me personally to speed up setting up my Mac after resetting it.
 ```zsh
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/EtienneMueller/bootstrap/main/bootstrap.sh)"
 ```
+
 This will install:
-- Xcode
-- Homebrew
-- Firefox and Obsidian casks
+- Set up Touch ID for `sudo`
+- Install Xcode Command Line Tools
+- Install Homebrew and following tools:
+  - firefox, obsidian, git, gh, stow, proton pass cli
+- Authenticate GitHub
+- Clone (private) dotfiles repo to `~/Developer`
+- Download pCloud installer and install
 
 ### 2. Log in to accounts
 
@@ -23,6 +28,6 @@ Log in to:
 ### 3. Run install script from private repository
 
 Do everything else, like:
-- set up Git
-- create symlinks
-- download apps via homebrew
+- Create symlinks
+- Download all other casks via homebrew
+- Edit Mac OS settings
