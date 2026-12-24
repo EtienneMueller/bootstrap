@@ -24,6 +24,9 @@ curl -fsSL https://raw.githubusercontent.com/EtienneMueller/bootstrap/main/Brewf
 echo "==> GitHub Authentication..."
 gh auth login -p ssh -w
 
+echo "==> Logging in to Proton Pass..."
+pass-cli test >/dev/null 2>&1 || pass-cli login
+
 echo "==> Cloning dotfiles repository.."
 DOTFILES_DIR="$HOME/Developer"
 if [ ! -d "$DOTFILES_DIR" ]; then
