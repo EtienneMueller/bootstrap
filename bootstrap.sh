@@ -25,7 +25,7 @@ echo "==> GitHub Authentication..."
 gh auth login -p ssh -w
 
 echo "==> Cloning dotfiles repository.."
-DOTFILES_DIR="$HOME/Developer/dotfiles"
+DOTFILES_DIR="$HOME/Developer"
 if [ ! -d "$DOTFILES_DIR" ]; then
   gh repo clone EtienneMueller/dotfiles "$DOTFILES_DIR"
 fi
