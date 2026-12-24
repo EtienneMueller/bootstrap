@@ -19,9 +19,7 @@ fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
 echo "==> Installing bootstrap packages via Homebrew..."
-curl -fsSL https://raw.githubusercontent.com/EtienneMueller/bootstrap/main/Brewfile.bootstrap -o /tmp/Brewfile.bootstrap
-brew bundle --file=/tmp/Brewfile.bootstrap
-rm -f /tmp/Brewfile.bootstrap
+curl -fsSL https://raw.githubusercontent.com/EtienneMueller/bootstrap/main/Brewfile | brew bundle --file=-
 
 echo "==> GitHub Authentication..."
 gh auth login -p ssh -w
